@@ -1,8 +1,5 @@
 #pragma once
 
-#include <memory>
-// necessary before vulkan.hpp?
-
 #define VULKAN_HPP_NO_STRUCT_CONSTRUCTORS
 #include <vulkan/vulkan_raii.hpp>
 // vulkan.hpp causes issues with usage of vk::raii:: namespace prefixes
@@ -43,13 +40,12 @@
 #undef max
 #include <algorithm>
 #include <array>
-#include <memory>
 
 // window dimensions
 constexpr uint32_t WIDTH = 1200;
 constexpr uint32_t HEIGHT = 900;
-const std::string MODEL_PATH = "C:/Users/newre/Desktop/vulkanprojects/vulkanTryTwoHpp/resources/viking_room.obj";
-const std::string TEXTURE_PATH = "C:/Users/newre/Desktop/vulkanprojects/vulkanTryTwoHpp/resources/viking_room.png";
+const std::string MODEL_PATH = "D:/FringeCode/FringeFollowsVulkanTutorial/vulkanfromlaptop/viking_room.obj";
+const std::string TEXTURE_PATH = "D:/FringeCode/FringeFollowsVulkanTutorial/vulkanfromlaptop/viking_room.png";
 
 constexpr int MAX_FRAMES_IN_FLIGHT = 2;
 
@@ -573,7 +569,7 @@ private:
 		return shaderModule;
 	}
 	void createGraphicsPipeline() {
-		auto shaderModule = createShaderModule(readFile("C:/Users/newre/Desktop/vulkanprojects/vulkanTryTwoHpp/slang.spv"));
+		auto shaderModule = createShaderModule(readFile("D:/FringeCode/FringeFollowsVulkanTutorial/vulkanfromlaptop/slang.spv"));
 
 		vk::PipelineShaderStageCreateInfo vertShaderStageInfo{ .stage = vk::ShaderStageFlagBits::eVertex, .module = shaderModule, .pName = "vertMain" };
 		vk::PipelineShaderStageCreateInfo fragShaderStageInfo{ .stage = vk::ShaderStageFlagBits::eFragment, .module = shaderModule, .pName = "fragMain" };
